@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>초고속 0초 로딩! 스포츠 64강 월드컵</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+
+        body { background-color: #0f172a; color: white; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; }
+
+        h1 { font-family: 'Black Han Sans', sans-serif; color: #00d2ff; margin-bottom: 5px; }
+
+        .badge { background: #ff007f; padding: 10px 30px; border-radius: 50px; font-weight: bold; display: inline-block; margin-bottom: 20px; }
+
+        .container { display: flex; justify-content: center; align-items: center; gap: 20px; max-width: 800px; margin: 0 auto; }
+
+        .card { background: #1e293b; border: 3px solid #475569; border-radius: 20px; width: 45%; height: 260px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; padding: 10px; }
+
+        .card:hover { transform: scale(1.05); border-color: #00d2ff; box-shadow: 0 0 20px rgba(0, 210, 255, 0.3); }
+
+        .card .emoji { font-size: 5rem; margin-bottom: 10px; }
+
+        .card h2 { font-family: 'Black Han Sans', sans-serif; font-size: 2.3rem; margin: 0; word-break: keep-all; }
+
+        .vs { font-family: 'Black Han Sans', sans-serif; font-size: 2.5rem; color: #ff007f; }
+
+        #result { display: none; background: #111827; border: 5px solid gold; padding: 50px 40px; border-radius: 30px; max-width: 500px; margin: 0 auto; }
+
+        button { padding: 12px 40px; font-family: 'Black Han Sans'; font-size: 1.3rem; background: #00d2ff; color: white; border: none; border-radius: 12px; cursor: pointer; margin-top: 25px; box-shadow: 0 4px 0 #0284c7; }
+
+        button:active { transform: translateY(4px); box-shadow: none; }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>SPORTS WORLD CUP 64</h1>
+
+    <div id="round-title" class="badge">64강전</div>
+
+    
+
+    <div id="match-display" class="container">
+
+        <div class="card" onclick="choose(0)">
+
+            <div id="emoji-L" class="emoji">🛸</div>
+
+            <h2 id="name-L">준비</h2>
+
+        </div>
+
+        
+
+        <div class="vs">VS</div>
+
+        
+
+        <div class="card" onclick="choose(1)">
+
+            <div id="emoji-R" class="emoji">⚽</div>
+
+            <h2 id="name-R">준비</h2>
+
+        </div>
+
+    </div>
+
+    <div id="result">
+
+        <h2 style="color:gold; font-family:'Black Han Sans'; font-size: 2.5rem; margin-top:0;">🏆 64강 최종 우승 🏆</h2>
+
+        <div id="winner-emoji" style="font-size: 7rem; margin: 10px 0;">🛸</div>
+
+        <h1 id="winner-name" style="font-size: 3.8rem; font-family:'Black Han Sans'; margin: 10px 0;"></h1>
+
+        <button onclick="location.reload()">다시 도전하기 🔄</button>
+
+    </div>
+
+    <script>
+
+        // 🎨 대기 시간 0초! 완벽하게 매칭된 이모지 그림 스포츠 리스트 8종
+
+        const baseSports = [
+
+            { name: "드론 레이싱", emoji: "🛸" },
+
+            { name: "축구", emoji: "⚽" },
+
+            { name: "농구", emoji: "🏀" },
+
+            { name: "야구", emoji: "⚾" },
+
+            { name: "테니스", emoji: "🎾" },
+
+            { name: "수영", emoji: "🏊" },
+
+            { name: "태권도", emoji: "🥋" },
+
+            { name: "스케이트보드", emoji: "🛹" }
+
+        ];
+
+        
+
+        // 딱 깔끔하게 수식어 빼고 64개 대진표 자동 복사 생성!
+
+        let items = [];
+
+        for (let i = 0; i < 64; i++) {
+
+            items.push(baseSports[i % baseSports.length]);
+
+        }
+
+        
+
+        // 무작위로 뒤섞기
+
+        items.sort(() => Math.random() - 0.5);
+
+        let winners = [], step = 0, matchNum = 1;
+
+        function refresh() {
+
+            if (items.length === 1) {
+
+                document.getElementById('match-display').style.display = 'none';
+
+                document.getElementById('round-title').style.display = 'none';
+
+                document.getElementById('result').style.display = 'block';
+
+                document.getElementById('winner-name').innerText = items[0].name;
+
+                document.getElementById('winner-emoji').innerText = items[0].emoji;
+
+                
+
+                // 우승 축하 팡파르!
+
+                confetti({ particleCount: 180, spread: 90, origin: { y: 0.6 } });
+
+                return;
+
+            }
+
+            let roundName = items.length === 2 ? "결승전" : items.length + "강전";
+
+            document.getElementById('round-title').innerText = `${roundName} (${matchNum}/${items.length/2} 경기)`;
+
+            
+
+            // 화면 갈아끼우기 (0초 컷!)
+
+            document.getElementById('name-L').innerText = items[step].name;
+
+            document.getElementById('emoji-L').innerText = items[step].emoji;
+
+            document.getElementById('name-R').innerText = items[step + 1].name;
+
+            document.getElementById('emoji-R').innerText = items[step + 1].emoji;
+
+        }
+
+        function choose(side) {
+
+            winners.push(items[step + side]); step += 2; matchNum++;
+
+            if (step >= items.length) { items = [...winners]; winners = []; step = 0; matchNum = 1; }
+
+            refresh();
+
+        }
+
+        refresh();
+
+    </script>
+
+</body>
+
+</html>
